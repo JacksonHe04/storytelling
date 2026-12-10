@@ -24,7 +24,7 @@ description: 转写 —— 调用豆包（火山引擎）录音文件识别，�
   `supabase.proxy`（如 `http://127.0.0.1:7890`），上传 curl 会走该代理。
 - 录音已由 story-listen 导出（各录音目录含 `meta.json` 与 `recording.m4a`）。
 - 可选：`~/.storytelling/hotwords.txt` 热词表，每行一个词，`#` 开头为注释。热词通过 `corpus.context`
-  传给 ASR，用于纠正人名、公司名、项目名等个人专有名词（已验证可把误识别的「借月星辰」纠正为「阶跃星辰」）。
+  传给 ASR，用于纠正人名、公司名、项目名等个人专有名词（已验证可把误识别的「星成研究院」纠正为「星辰研究院」）。
   热词是提示而非强制，不保证 100% 生效。
 
 零第三方依赖：HTTP 用 Node 内置 `fetch`，热词/批次日志复用 story-listen 的 `scripts/storytelling.js`。

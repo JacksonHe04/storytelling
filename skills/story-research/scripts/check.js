@@ -32,7 +32,7 @@ function countMarkdown(dir) {
 
 function main() {
   const arg = (process.argv.find((a) => a.startsWith('--target=')) || '').split('=').slice(1).join('=');
-  const target = arg || path.join(os.homedir(), 'California', 'Wiki', 'notion');
+  const target = arg || process.env.STORY_NOTION_EXPORT || path.join(os.homedir(), '.storytelling', 'imports', 'notion');
 
   const link = path.join(paths.sources, 'notion');
   const actions = [];

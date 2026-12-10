@@ -7,7 +7,7 @@ description: 维护 story-query（context-recall）本地实体召回系统：�
 
 ## 系统是什么
 
-UserPromptSubmit hook 在锦诚每次提交 prompt 后、模型思考前，按**实体词典**做子串匹配，命中的实体经 ripgrep 在配置目录中定位来源文件，把「实体 summary + 来源文件指针」注入模型上下文，同时落盘观测日志。
+UserPromptSubmit hook 在用户每次提交 prompt 后、模型思考前，按**实体词典**做子串匹配，命中的实体经 ripgrep 在配置目录中定位来源文件，把「实体 summary + 来源文件指针」注入模型上下文，同时落盘观测日志。
 
 设计动机：模型 Context 有限且对「本地有什么」不可见，靠词典（Term→Summary 索引）+ hook（每轮无脑执行）获得可控成本的主动记忆。索引知道什么存在，hook 负责按时唤醒，正文由模型按需读取。
 
@@ -17,20 +17,20 @@ UserPromptSubmit hook 在锦诚每次提交 prompt 后、模型思考前，按**
 
 每次命中注入两层：
 
-1. **第一层 summary**：glossary 说明列，即实体摘要（是谁/什么 + 与锦诚的关系 + 当前状态）。这是第一信息源。
+1. **第一层 summary**：glossary 说明列，即实体摘要（是谁/什么 + 与用户的关系 + 当前状态）。这是第一信息源。
 2. **第二层指针**：rg 定位到的本地文件 `path:line`（按文件去重，每实体最多 `maxPointersPerTerm` 个）。只标「这个实体在本地哪些文件出现过」，**不注入原始命中行切片**。
 
 切片模式曾带来的问题（此设计是针对性修复）：
 
 - **自我注入**：`.agents/native/` 存档的用户 prompt 被检索回来原样再注入；
-- **重复副本**：California/Wiki 的 notion/lark 导出、biography.md 与其分部镜像互相重复；
+- **重复副本**：历史笔记导出目录 的 notion/lark 导出、biography.md 与其分部镜像互相重复；
 - **低信噪比**：ASR 转写稿长行、文件名匹配（如「换机指南」）等噪音消耗大量 token。
 
 实测对比（同一 prompt，实体「某人 + 某项目」）：切片模式 57 行 / 2370 token；指针模式 9 指针 / 343 token，信息密度更高。
 
-配套范围收紧：不检索 `~/.agents/native/`、`native/`（自我注入）、`~/California/Wiki`（历史导出副本，非当前事实来源）、`recordings/`（ASR 原文噪音；细节由 MEMORY/biography/interviews 的指针间接覆盖）。
+配套范围收紧：不检索 `~/.agents/native/`、`native/`（自我注入）、`历史笔记导出目录`（历史导出副本，非当前事实来源）、`recordings/`（ASR 原文噪音；细节由 MEMORY/biography/interviews 的指针间接覆盖）。
 
-summary 的维护分工：**story-write 在更新 MEMORY.md 时同步维护 glossary 说明行**（见 story-write skill 第六步），锦诚手动兜底。MEMORY.md 是长期记忆，glossary 是它的唤醒层，一份数据两种形态。
+summary 的维护分工：**story-write 在更新 MEMORY.md 时同步维护 glossary 说明行**（见 story-write skill 第六步），用户手动兜底。MEMORY.md 是长期记忆，glossary 是它的唤醒层，一份数据两种形态。
 
 ## 系统地图
 
@@ -63,7 +63,7 @@ sayless	~/Codes/sayless — 简历制作网站（sayless.inon.space）
 
 ### 忽略低信息量词
 
-维护人员手动加进 `query.ignoreTerms` 数组（大小写不敏感）。适用场景：词必须留在 hotwords.txt 供 ASR 转写识别，但作为检索词是纯噪音（如 `Jackson`、`Agent`、`Claude`）。典型信号：命中了大量无关文件指针、消耗配额却零价值。
+维护人员手动加进 `query.ignoreTerms` 数组（大小写不敏感）。适用场景：词必须留在 hotwords.txt 供 ASR 转写识别，但作为检索词是纯噪音（如 `示例称呼`、`Agent`、`Claude`）。典型信号：命中了大量无关文件指针、消耗配额却零价值。
 
 ### 调整参数（settings.json 的 query 对象）
 
@@ -96,7 +96,7 @@ sayless	~/Codes/sayless — 简历制作网站（sayless.inon.space）
 改动 `context-recall.mjs` 后跑 pipe-test（合成 hook 的 stdin JSON）：
 
 ```bash
-echo '{"session_id":"test","prompt":"某个词条","cwd":"/Users/jackson"}' \
+echo '{"session_id":"test","prompt":"某个词条","cwd":"/path/to/workspace"}' \
   | node ~/.agents/scripts/context-recall/context-recall.mjs | jq -r .hookSpecificOutput.additionalContext
 ```
 
