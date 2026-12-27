@@ -50,6 +50,7 @@ sources/notion（Notion 本地导出）        │
 | [story-write](./skills/story-write/SKILL.md) | **撰写**：通读全部素材，按你定义的文风（默认村上春树式）撰写传记小节，维护长期记忆 | `biography/…/*.md` + `MEMORY.md` |
 | [story-interview](./skills/story-interview/SKILL.md) | **采访**：读传记、长期记忆与近期转写，生成离线访谈录或进行一次一问的交互访谈 | `interviews/<日期>.md` |
 | [story-research](./skills/story-research/SKILL.md) | **挖掘**：从你的 Notion 本地导出等外部语料中检索，填补传记空白、核实细节 | 会话内直供 story-write，不落中间产物 |
+| [story-dreaming](./skills/story-dreaming/SKILL.md) | **解梦与记梦**：结合长期记忆、传记与近期梦境序列拆解梦境意象，并沉淀梦境档案 | `dreams/<日期>-<标题>.md` |
 
 ## 快速开始
 
@@ -88,6 +89,7 @@ node skills/story-write/scripts/plan.js
 ├── hotwords.txt           # ASR 热词表
 ├── recordings/            # 每份录音一个自包含目录（meta.json + 音频 + transcript.md）
 ├── interviews/            # 每日访谈：离线访谈录 / 交互访谈记录
+├── dreams/                # 梦境档案：梦境原述、结合个人经历的解析与后续回应
 ├── sources/               # 外部语料软链（如 Notion 本地导出）
 ├── biography/<年>/<月>/   # 传记：年份是部，月份是章，每篇文章是一小节
 ├── MEMORY.md              # 长期记忆：这个人是谁

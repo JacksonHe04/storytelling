@@ -15,6 +15,7 @@ const paths = {
   get aliases() { return path.join(storytellingHome(), 'aliases.json'); },
   get recordings() { return path.join(storytellingHome(), 'recordings'); },
   get interviews() { return path.join(storytellingHome(), 'interviews'); },
+  get dreams() { return path.join(storytellingHome(), 'dreams'); },
   get sources() { return path.join(storytellingHome(), 'sources'); },
   get biography() { return path.join(storytellingHome(), 'biography'); },
   logDir(skill) { return path.join(storytellingHome(), 'log', skill); },

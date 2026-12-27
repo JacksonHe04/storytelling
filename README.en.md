@@ -50,6 +50,7 @@ sources/notion (local Notion export)    │
 | [story-write](./skills/story-write/SKILL.md) | **Write**: read every source, write biography sections in your chosen style (Murakami-esque by default), maintain long-term memory | `biography/…/*.md` + `MEMORY.md` |
 | [story-interview](./skills/story-interview/SKILL.md) | **Interview**: read the biography, memory, and recent transcripts; produce an offline question list or run a one-question-at-a-time interview | `interviews/<date>.md` |
 | [story-research](./skills/story-research/SKILL.md) | **Research**: search external corpora (e.g., a local Notion export) to fill biographical gaps and verify details | handed to story-write in-session, no intermediate files |
+| [story-dreaming](./skills/story-dreaming/SKILL.md) | **Dreaming**: interpret dreams through your long-term memory, biography, and recent dream patterns, and archive them locally | `dreams/<date>-<slug>.md` |
 
 ## Quick start
 
@@ -88,6 +89,7 @@ Everything lives under `~/.storytelling/` as plain Markdown with YAML frontmatte
 ├── hotwords.txt           # ASR hotword list
 ├── recordings/            # one self-contained directory per recording (meta.json + audio + transcript.md)
 ├── interviews/            # daily interviews: offline question lists / interactive transcripts
+├── dreams/                # dream journal: raw recalls, personal-context analyses, and reflections
 ├── sources/               # symlinks to external corpora (e.g., local Notion export)
 ├── biography/<year>/<month>/  # the biography: years are volumes, months are chapters, each file is a section
 ├── MEMORY.md              # long-term memory: who this person is
